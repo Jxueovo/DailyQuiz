@@ -1,2 +1,2 @@
-const id='daily-review-'+self.registration.scope+'v1';
+const id='daily-review-'+self.registration.scope+'v2';
 self.oninstall=e=>e.waitUntil(caches.open(id).then(c=>c.addAll(['./','./index.html'])).then(()=>self.skipWaiting()));self.onactivate=e=>e.waitUntil(self.clients.claim());self.onfetch=e=>{if(e.request.mode==='navigate'&&e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request).then(r=>{if(!r.ok) throw Error('not ready');return r}).catch(()=>caches.open(id).then(c=>c.match('./index.html'))))};
