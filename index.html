@@ -2,16 +2,70 @@
 *{box-sizing:border-box}body{margin:auto;max-width:640px;font:17px/1.63 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',sans-serif;color:#173830;background:#f4f6f3;padding:15px 17px calc(30px + env(safe-area-inset-bottom))}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:650}small,.small,footer{font-size:13px;color:#567069}button,input,label{font:inherit;color:inherit;touch-action:manipulation}button,label{cursor:pointer;display:block;text-align:center;padding:12px 9px;border-radius:13px;font-weight:550;background:#fff;border:1px solid #d5e1da;margin:10px 0;width:100%;min-height:48px}button:active{opacity:.68}.go,label{background:#116251;color:white;border-color:#116251}.line button{margin:5px 0}button.plain{font-weight:400;font-size:14px;border:none;margin:0;background:none;width:auto;min-height:39px;padding:6px 0;color:#4c6d64}section{background:white;border-radius:19px;margin:16px 0;padding:18px 16px;border:1px solid #e3eae6}h2{font-size:21px;line-height:1.48;margin:10px 0 16px}p{margin:9px 0}aside{border-radius:12px;padding:12px;background:#eef5f2;margin:10px 0}details{background:#faf5e9;border-radius:12px;padding:9px 13px;margin:10px 0;font-size:16px;color:#674d1d}summary{font-size:14px;cursor:pointer}mark{background:#fee8a9;color:#684501;font-weight:650;padding:1px 2px}.blank{display:inline-block;text-align:center;border:0;background:#edf3f3;border-bottom:2px solid #478371;font-size:16px;padding:6px 2px;margin:3px;width:100px;max-width:100%;border-radius:5px}.blank:disabled{opacity:1;-webkit-text-fill-color:#214739}.answer{display:block;text-align:left;line-height:1.5;font-size:17px;font-weight:450;padding:12px}.answer b{padding-right:10px;color:#4d7066}button:disabled{opacity:1}.yes{background:#e4f4e8;border-color:#4b976b}.no{background:#ffefeb;border-color:#d68468}progress{display:block;width:100%;margin:8px 0;height:7px;accent-color:#116251;-webkit-appearance:none;border:none}progress::-webkit-progress-bar{background:#dce7df;border-radius:5px}progress::-webkit-progress-value{background:#116251;border-radius:5px}footer{margin-top:20px}#warn{background:#ffe2d4}input[type=file]{display:none}.badge{font-size:14px;color:#226653;font-weight:600}.subtle{font-size:14px;color:#62736b}#preview{font-size:15px;white-space:pre-wrap;line-height:1.6}#preview:empty{display:none}
 
 [hidden]{display:none!important}.lead{font-size:15px;line-height:1.55;color:#405f56;margin:7px 0}.lead b{color:#116251}.keylist{margin:0;padding:0;list-style:none;counter-reset:r}.keylist li{display:flex;align-items:flex-start;gap:8px;margin:9px 0;font-size:16px;line-height:1.55}.keylist li:before{content:counter(r);counter-increment:r;background:#dfefe7;border-radius:50%;font-weight:620;font-size:13px;text-align:center;min-width:22px;line-height:22px;color:#116251;margin-top:2px}.keylist b{color:#116251}.keylist span{min-width:0;overflow-wrap:anywhere}.memo{font-size:15px;background:#fcf5e4;color:#79541d;border-radius:12px;padding:10px 12px}.memo b{margin-right:8px}#points{margin-top:8px}#toggle{font-size:15px;background:#eef5f2;color:#116251;min-height:44px;padding:9px}#prompt{border-radius:11px;background:#eef5f2;color:#285d4f;font-size:16px;padding:11px 12px}#model{padding:10px 12px;background:#f6f7f5;color:#26453e}#model summary{color:#125d4f;font-size:16px;font-weight:600;min-height:27px}#model p{margin:12px 0 4px;line-height:1.8;overflow-wrap:anywhere}#model strong{color:#116251}#model[open] .closed,#model:not([open]) .opened{display:none}textarea{font:inherit;font-size:16px;color:#173830;background:#fff;border:1px solid #bfd4cb;width:100%;padding:10px;margin-top:7px;resize:vertical;border-radius:10px}#scratch{padding:8px 0;background:none;color:#516c61;margin:3px 0}#scratch summary{padding:3px 0}.muted{color:#62736b;font-size:14px}.assess button{font-size:16px;padding:10px 4px}.old{overflow-wrap:anywhere}#warn:empty{display:none}
-</style><body><header><span>今日复习</span><small id="stamp"></small></header><div id="warn" role="status"></div><main></main><footer><span id="sync">仅保存在此浏览器</span><button class="plain" id="back">题库更新 · 备份</button></footer><input id="load" type="file" accept=".json,application/json"><input id="restore" type="file" accept=".json,application/json"><script>
+.score{gap:6px;margin:6px 0}.score button{padding:10px 1px;font-size:15px;line-height:1.35}.score #partial{min-width:36%}#cue{font-size:15px;margin:12px 0;color:#315d50}#cue span{font-size:13px;color:#50786a;white-space:nowrap}.tools{margin:8px 0}.tools button,.tools #toggle{background:#edf5f2;color:#116251;font-size:15px;min-height:44px;padding:8px 3px}.memo{font-size:17px}.ticks{display:flex;gap:4px}.ticks i{flex:1;background:#dce7df;height:4px;border-radius:4px}.ticks .done{background:#268572}.break{color:#176553;margin-top:8px;font-size:14px}.keylist li{margin:8px 0}#points{margin:14px 0}#model{margin-bottom:17px}@media(max-width:350px){.score button{font-size:14px}section{padding:14px 11px}body{padding-left:12px;padding-right:12px}}</style><body><header><span>今日复习</span><small id="stamp"></small></header><div id="warn" role="status"></div><main></main><footer><span id="sync">仅保存在此浏览器</span><button class="plain" id="back">题库更新 · 备份</button></footer><input id="load" type="file" accept=".json,application/json"><input id="restore" type="file" accept=".json,application/json"><script>
 'use strict';const $=s=>document.querySelector(s),main=$('main'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let pack,state,all,day,idx,ex,unit,batch,mode,menu=false;const pre='daily.single.v1.';let sc;
 let plan;
 const now=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);const bydate=()=>Math.floor((Date.parse(now())-Date.parse(pack.start))/86400000);
 function notice(t){$('#warn').textContent=t}function save(){try{localStorage.setItem(pre+'state',JSON.stringify(state));$('#sync').textContent='已保存在此浏览器';return true}catch(e){notice('未能保存，请检查设备空间并导出备份。');return false}}
 function hash(t){let r=739;for(let c of t)r=Math.imul(31,r)+c.charCodeAt(0)|0;r=Math.imul(r^(r>>>16),0x7feb352d);r=Math.imul(r^(r>>>15),0x846ca68b);return (r^(r>>>16))>>>0}
-function build(d){let list=[],keys=plan[d].split(' ');const bank=Object.values(all);
+function legacyBuild(d){let list=[],keys=plan[d].split(' ');const bank=Object.values(all);
  function review(chars,count){let src=bank.filter(q=>chars.includes(q.k[0])&&!list.includes(q.id));let score=q=>{let h=state.history[q.id];return (h?.need?0:!h?1:2)*1e10+(h?.at??-1)*1e8+hash(q.id+'r'+d)%1e7};src.sort((a,b)=>score(a)-score(b));let cards=src.filter(q=>!q.o);let obj=src.filter(q=>q.o);for(let i=0;i<count;i++){let q=(i%5===4?cards:obj).shift()||obj.shift()||cards.shift();if(q)list.push(q.id)}}
  if(d>=10)keys.forEach((k,i)=>review(k,keys.length===4?[10,10,5,5][i]:30/keys.length));else keys.forEach(k=>{if(k.length===1)return review(k,15);let set=pack.qs[k];let begins=set.length===15?[0,5,10]:pack.order[k];for(let i of begins)list.push(...set.slice(i,i+5).map(q=>q.id))});return {list,at:0,seen:{},bonus:null,visits:0}}
-function startDay(){day=now();idx=Math.min(16,Math.max(0,bydate()));if(!state.days[day]){let prev=Object.keys(state.days).sort().pop();let u=state.days[prev];if(u&&u.at<u.list.length){for(let id of u.list.slice(u.at)){let old=state.history[id];if(!old)state.history[id]={at:idx-1,n:0,need:true};}}state.days[day]=build(idx);}unit=state.days[day];ex=!!unit.active;batch=ex?unit.bonus:unit;menu=false;save();render()}
+function pairFor(d){
+ // The first ten sets drive the first pass; the last two are the exam pairs.
+ let seq=plan.map(s=>s.split(' ').map(k=>k[0]).filter((v,i,a)=>a.indexOf(v)===i));
+ let pair=seq[d];if(pair.length===2)return pair;
+ let last=seq.slice(-2);let match=last.find(a=>a.length===2&&a.includes(pair[0]));
+ if(pair.length===1&&match){let other=last.find(a=>!a.includes(pair[0]));return [pair[0],other?.[match.indexOf(pair[0])]||match.find(k=>k!==pair[0])]};
+ return (last[1].length===2?last[1]:pair.slice(0,2));
+}
+function make64(d,prior){
+ const subjects=pairFor(d),types=['单选','名解','简答','论述'], bank=Object.values(all),old=prior?.list||[];
+ if(subjects.length!==2||subjects.some(k=>!sc[k]))return null;
+ const list=[...old],used=new Set(list),bonus=new Set(prior?.bonus?.list||[]);
+ let sets=[];
+ for(const c of subjects){
+  const target=plan[d].split(' ').find(k=>k.length>1&&k[0]===c);
+  const pools=types.map((kind,t)=>{
+   const src=bank.filter(q=>q.k[0]===c&&q.kind===kind&&!used.has(q.id));
+   const left=[20,5,5,2][t]-list.filter(id=>all[id].k[0]===c&&all[id].kind===kind).length;
+   if(left<=0)return [];
+   const h=q=>state.history[q.id]||{};
+   const sortByAge=(a,b)=>(h(a).at??-1)-(h(b).at??-1)||(h(a).n||0)-(h(b).n||0)||hash(a.id+'r'+d)-hash(b.id+'r'+d);
+   const picked=[];
+   function take(rows,limit){let count=0;for(let q of rows){if(picked.length>=left||count>=limit)break;if(!picked.includes(q)){picked.push(q);count++}}}
+   const avail=src.filter(q=>!bonus.has(q.id));
+   const weak=avail.filter(q=>h(q).n&&h(q).need).sort(sortByAge);
+   const fresh=avail.filter(q=>!h(q).n);
+   const focus=fresh.filter(q=>q.k===target);
+   const todo=fresh.slice().sort((a,b)=>Number(!h(a).need)-Number(!h(b).need)||sortByAge(a,b));
+   if(d<10)take(focus,[12,2,2,2][t]);
+   take(weak,Math.max(1,Math.floor(left*(d>=10 ? .55 : .25))));
+   take(todo,left);take(weak,left);take(avail.sort(sortByAge),left);take(src.sort(sortByAge),left);
+   return picked.map(q=>q.id)
+  });
+  let blocks=[];
+  for(let i=0;i<4;i++){
+   let pattern=[[0,0,1,0,0,2,0,1],[0,0,1,0,0,2,0,3],[0,0,2,0,0,1,0,2],[0,0,1,0,0,2,0,3]][i];
+   blocks.push(pattern.map(t=>pools[t].shift()).filter(Boolean))
+  }
+  sets.push(blocks);
+ }
+ for(let j=0;j<4;j++)for(let blocks of sets)list.push(...blocks[j]);
+ if(old.length&&list.length!==64){
+  const add=[];for(let i=0;i<4;i++){let need=[40,10,10,4][i]-old.filter(id=>all[id].kind===types[i]).length;let avail=list.slice(old.length).filter(id=>all[id].kind===types[i]);let rest=bank.filter(q=>subjects.includes(q.k[0])&&q.kind===types[i]&&!list.includes(q.id)).map(q=>q.id);add.push(avail.concat(rest).slice(0,need))}
+  list.length=old.length;while(add.some(a=>a.length))for(let j of [0,0,1,0,0,2,0,3])if(add[j].length)list.push(add[j].shift())
+ }
+ if(list.length<64||new Set(list).size!==list.length)return null;
+ const next=prior||{at:0,seen:{},bonus:null,visits:0};
+ next.list=list.slice(0,64);next.pair=subjects;next.v4=true;
+ if(old.length){next.legacyLength=old.length;next.flex=true;if(next.active&&next.bonus&&next.bonus.at>=next.bonus.list.length)next.active=false}
+ return next;
+}
+function build(d){return (pack.version===3&&make64(d))||legacyBuild(d)}
+function startDay(){day=now();idx=Math.min(16,Math.max(0,bydate()));if(!state.days[day]){let prev=Object.keys(state.days).sort().pop();let u=state.days[prev];if(u&&u.at<u.list.length){for(let id of u.list.slice(u.at)){let old=state.history[id];if(!old)state.history[id]={at:idx-1,n:0,need:true};}}state.days[day]=build(idx);}
+ unit=state.days[day];if(pack.version===3&&!unit.v4&&unit.list.length===30){make64(idx,unit)}
+ ex=!!unit.active;batch=ex?unit.bonus:unit;menu=false;save();render()}
 const revision=p=>p?.version===3?3:p?.version===2?2:1;
 function validRecall(q){let a=q.recall,ok=t=>typeof t==='string'&&t.trim()&&t.length<=1000;return a&&ok(a.hint)&&Array.isArray(a.points)&&a.points.length>=2&&a.points.length<=6&&a.points.every(ok)&&Array.isArray(a.full)&&a.full.length>=1&&a.full.length<=8&&a.full.every(ok)}
 function hydrate(x,restore){let v2=revision(x)>=2;let bad=()=>{throw Error('文件格式或版本不匹配，原记录未改。')};if(x?.format!=='daily-pack-1'||!Number.isFinite(Date.parse(x.start))||!x.plan||!x.sc||!x.names||Object.keys(x.qs||{}).length!==19)bad();if(x.version!=null&&![1,2,3].includes(x.version))bad();let a=Object.fromEntries(Object.values(x.qs).flat().map(q=>[q.id,q]));if(!Array.isArray(x.plan)||x.plan.length!==17||!x.plan.every(s=>typeof s==='string'&&s.split(' ').every(k=>k.length===1?x.sc[k]:x.qs[k]?.length>=15)))bad();
@@ -24,36 +78,39 @@ function hydrate(x,restore){let v2=revision(x)>=2;let bad=()=>{throw Error('文�
  let previousPack=localStorage.getItem(pre+'pack');try{localStorage.setItem(pre+'pack',JSON.stringify(x));if(restore)localStorage.setItem(pre+'state',JSON.stringify(next))}catch(e){if(previousPack===null)localStorage.removeItem(pre+'pack');else localStorage.setItem(pre+'pack',previousPack);throw Error('空间不足，未能更新，请先保存备份。')}all=a;pack=x;plan=x.plan;sc=x.sc;state=next;startDay()}
 function importText(){main.innerHTML='<section><b>首次使用</b><h2>导入一次，以后直接答题</h2><p>请从“文件”选取冲刺练习 JSON。题目和进度只保存在本机，固定使用同一个入口。</p><label for="load">导入练习包</label><small>如果准备添加到 iPhone 主屏幕，请先添加，再从桌面图标导入。</small></section>'}
 $('#load').onchange=async e=>{try{notice('');hydrate(JSON.parse(await e.target.files[0].text()));if(!$('#warn').textContent)$('#sync').textContent=(pack.version===3?'V3 · 要点背诵':pack.version===2?'V2 · 570题':'V1 · 285题')+' · 已保存'}catch(er){notice(er.message)}e.target.value=''};
-function opts(q){let list=batch.list.filter(x=>all[x].o);const key=`${day}:${ex}:${ex?unit.visits:0}`;const pos=list.slice().sort((x,y)=>hash(key+x)-hash(key+y)).indexOf(q.id)%4;let a=q.o.map((t,i)=>({t,i})),correct=a.shift();a.sort((x,y)=>hash(key+q.id+x.i)-hash(key+q.id+y.i));a.splice(pos,0,correct);return a}
-function step(need){let id=batch.list[batch.at];const r=batch.seen[id];if(!r?.show)return;let old=state.history[id]||{};state.history[id]={need,at:idx,n:(old.n||0)+1};r.weak=need;batch.at++;save();if(day!==now())startDay();else render()}
-function boost(){let last=new Set(unit.bonus?.list||[]);let subjects=plan[idx].split(' ').map(x=>x[0]);let eligible=Object.values(all).filter(q=>subjects.includes(q.k[0])&&(idx>=10||+q.k.slice(1)<=Math.floor(idx/2)+1));let rank=q=>{let h=state.history[q.id];return(last.has(q.id)?5:0)+(h?.need?0:!h?1:2)+hash(`${unit.visits}:${day}:${q.id}`)%10000/1e4};eligible.sort((a,b)=>rank(a)-rank(b));let fresh=eligible.filter(q=>!state.history[q.id]);let picked=eligible.filter(q=>state.history[q.id]?.need&&!last.has(q.id)).slice(0,2);for(const q of fresh.concat(eligible)){if(picked.length===5)break;if(!picked.includes(q))picked.push(q)}unit.visits++;unit.bonus={list:picked.map(q=>q.id),seen:{},at:0};unit.active=true;ex=true;batch=unit.bonus;save();render()}
+function opts(q){let list=(batch.legacyLength&&batch.at<batch.legacyLength?batch.list.slice(0,batch.legacyLength):batch.list).filter(x=>all[x].o);const key=`${day}:${ex}:${ex?unit.visits:0}`;const pos=list.slice().sort((x,y)=>hash(key+x)-hash(key+y)).indexOf(q.id)%4;let a=q.o.map((t,i)=>({t,i})),correct=a.shift();a.sort((x,y)=>hash(key+q.id+x.i)-hash(key+q.id+y.i));a.splice(pos,0,correct);return a}
+function step(need){let id=batch.list[batch.at];const r=batch.seen[id];if(!r?.show)return;let old=state.history[id]||{};state.history[id]={need,at:idx,n:(old.n||0)+1};r.weak=need;batch.at++;save();if(day!==now()||ex&&batch.at===batch.list.length&&unit.at<unit.list.length){unit.active=false;startDay()}else render()}
+function boost(){let last=new Set(unit.bonus?.list||[]);let subjects=unit.pair||plan[idx].split(' ').map(x=>x[0]);let eligible=Object.values(all).filter(q=>subjects.includes(q.k[0])&&(idx>=10||+q.k.slice(1)<=Math.floor(idx/2)+1));let rank=q=>{let h=state.history[q.id];return(last.has(q.id)?5:0)+(h?.need?0:!h?1:2)+hash(`${unit.visits}:${day}:${q.id}`)%10000/1e4};eligible.sort((a,b)=>rank(a)-rank(b));let fresh=eligible.filter(q=>!state.history[q.id]);let picked=eligible.filter(q=>state.history[q.id]?.need&&!last.has(q.id)).slice(0,2);for(const q of fresh.concat(eligible)){if(picked.length===5)break;if(!picked.includes(q))picked.push(q)}unit.visits++;unit.bonus={list:picked.map(q=>q.id),seen:{},at:0};unit.active=true;ex=true;batch=unit.bonus;save();render()}
 function pointRow(t){const j=t.indexOf('：');return '<li><span>'+(j>0?'<b>'+esc(t.slice(0,j))+'</b>：'+esc(t.slice(j+1)):esc(t))+'</span></li>'}
-function recallCard(q,r){
- const a=q.recall, n=a.points.length, repeat=state.history[q.id]?.n>0;
- if(typeof r.hidePoints!=="boolean"&&repeat)r.hidePoints=true;
+function shortCard(q,r){
+ const a=q.recall, n=a.points.length, repeat=state.history[q.id]?.n>0, long=q.kind==='论述', name=q.kind==='名解';
  const old=(r.values||[]).filter(Boolean).map(esc).join(' · ');
- const full=a.full.map((t,i)=>{let ix=q.kind==='论述'?i:i+1;return '<p>'+(q.kind==='名解'||!ix?'':'<strong>（'+ix+'）</strong>')+esc(t)+'</p>'}).join('');
- const hidden=r.hidePoints;
- return `<div id="points" ${hidden?'hidden':''}><div class="badge">必背要点 · ${n} 条</div>${q.kind==='论述'?`<div class="lead"><b>起笔</b> ${esc(a.full[0])}</div>`:''}<ol class="keylist">${a.points.map(pointRow).join('')}</ol><div class="memo"><b>速记</b>${esc(a.hint)}</div></div>
- <div id="prompt" ${hidden?'':'hidden'}>试着说出 <b>${n}</b> 个要点。${q.kind==='论述'?'先说总思路，再逐点展开。':q.kind==='名解'?'再连成一句完整定义。':'每一点说成一句话。'}</div>
- <button id="toggle" aria-controls="points" aria-expanded="${!hidden}">${hidden?'看要点，对照一下':'隐藏要点，自己背一遍'}</button>
+ const full=a.full.map((t,i)=>{let ix=long?i:i+1;return '<p>'+(name||!ix?'':'<strong>（'+ix+'）</strong>')+esc(t)+'</p>'}).join('');
+ const mode=r.cut||((r.hidePoints??repeat)?'recall':'hint');
+ const rows=a.points.map(pointRow).join('');
+ return `<div id="memo" class="memo" ${mode==='recall'?'hidden':''}><b>速记</b>${esc(a.hint)}</div>
+ <div id="cue">${name?'用自己的话，说成一句定义。':'先说出一两个点，再对照。'}<span> 共 ${n} 个要点</span></div>
+ <div id="points" ${mode==='full'?'':'hidden'}><ol class="keylist">${rows}</ol></div>
+ <div class="line tools"><button id="hint" ${mode==='recall'?'':'hidden'}>给个提示</button><button id="toggle" aria-controls="points" aria-expanded="${mode==='full'}">${mode==='full'?'收起，自己背一遍':'看 '+n+' 个要点'}</button><button id="cover" ${mode==='hint'?'':'hidden'}>遮住试背</button></div>
  <details id="scratch" ${r.writing?'open':''}><summary>写几个短语（选填）${r.draft||old?' · 有草稿':''}</summary><textarea rows="3" maxlength="600" placeholder="只写你想起来的几条，也可以直接口述。" aria-label="回忆草稿">${esc(r.draft||'')}</textarea>${old?`<small class="old">旧版填空草稿：${old}</small>`:''}</details>
  <details id="model" ${r.expanded?'open':''}><summary><span class="closed">展开完整参考答案</span><span class="opened">收起完整参考答案</span></summary>${full}<small>复习参考，意思相符即可，不要求逐字背诵。</small></details>
- <div class="muted">按不看提示时能否说全要点自评。</div><div class="line assess"><button id="again">还要背 · 下一题</button><button class="go" id="got">记住了 · 下一题</button></div>`
+ <div class="muted">按不看提示时能说出多少来自评</div><div class="line score"><button id="again">只看懂了</button><button id="partial">记得一部分</button><button id="got" class="go">能说全</button></div><small>前两项标为待复习。点选后直接下一题。</small><br>`
 }
-function wireRecall(r){
- const toggle=$('#toggle'),panel=$('#points'),prompt=$('#prompt'),model=$('#model'),scratch=$('#scratch');
+function wireShort(r){
+ const toggle=$('#toggle'),panel=$('#points'),model=$('#model'),scratch=$('#scratch');
  const snapshot=()=>{r.writing=scratch.open;r.expanded=model.open;save()};
- toggle.onclick=()=>{r.hidePoints=!r.hidePoints;panel.hidden=r.hidePoints;prompt.hidden=!r.hidePoints;toggle.setAttribute('aria-expanded',String(!r.hidePoints));toggle.textContent=r.hidePoints?'看要点，对照一下':'隐藏要点，自己背一遍';if(r.hidePoints){model.open=false;scratch.open=false}snapshot();window.scrollTo(0,0)};
+ function cut(mode){r.cut=mode;const full=mode==='full';panel.hidden=!full;$('#hint').hidden=mode!=='recall';$('#memo').hidden=mode==='recall';$('#cover').hidden=mode!=='hint';toggle.setAttribute('aria-expanded',String(full));toggle.textContent=full?'收起，自己背一遍':'看 '+panel.querySelectorAll('li').length+' 个要点';if(mode==='recall'){model.open=false;scratch.open=false}snapshot();window.scrollTo(0,0)}
+ toggle.onclick=()=>cut(panel.hidden?'full':'recall');$('#hint').onclick=()=>cut('hint');$('#cover').onclick=()=>cut('recall');
  model.ontoggle=scratch.ontoggle=()=>{if(model.isConnected)snapshot()};scratch.querySelector('textarea').oninput=e=>{r.draft=e.target.value;snapshot()};
- $('#again').onclick=()=>{r.show=true;step(true)};$('#got').onclick=()=>{r.show=true;step(false)};
+ for(let [selector,result] of [['#again','read'],['#partial','some'],['#got','all']])$(selector).onclick=()=>{r.rating=result;r.show=true;step(result!=='all')};
 }
-function render(){if(!pack)return;menu=false;window.scrollTo(0,0);$('#stamp').textContent=day.slice(5).replace('-',' / ')+ ' · '+(idx<10?'一轮':idx<14?'二轮':idx===16?'考间复习':'冲刺');$('#back').textContent='题库更新 · 备份';let i=batch.at,L=batch.list.length,end=i===L;let bar=`<div class="line"><small>${ex?'额外加练':idx==16?'考间复习':'今日必做'} · 完成 ${i} / ${L}</small><small>${ex?'不计入必做':'每 5 题一组'}</small></div><progress max="${L}" value="${i}"></progress>`;
+function render(){if(!pack)return;menu=false;window.scrollTo(0,0);$('#stamp').textContent=day.slice(5).replace('-',' / ')+ ' · '+(idx<10?'一轮':idx<14?'二轮':idx===16?'考间复习':'冲刺');$('#back').textContent='题库更新 · 备份';let i=batch.at,L=batch.list.length,end=i===L;let bar=`<div class="line"><small>${ex?'额外加练':idx==16?'考间复习':'今日必做'} · 完成 ${i} / ${L}</small><small>${ex?'不计入必做':unit.v4?'第 '+Math.min(8,1+Math.floor(i/8))+' / 8 组':'每 5 题一组'}</small></div><progress max="${L}" value="${i}"></progress>`;
+ if(!ex&&unit.v4&&!end){bar+=`<div class="ticks">${Array.from({length:8},(_,n)=>`<i class="${i%8>=n+1?'done':''}"></i>`).join('')}</div>`;if(i&&i%8===0)bar+=`<div class="break">已完成 ${i/8} 组，随时可以休息，下次从这里继续。</div>`;if(unit.legacyLength&&i<=unit.legacyLength)bar+='<small>已保留原来的 30 题，今天接着做。</small>'}
  if(end){let wrong=Object.values(batch.seen).filter(r=>r.weak).length;main.innerHTML=bar+`<section><h2>${ex?'加练已完成':'今天的任务完成了'}</h2><p>${L} 题已完成，${wrong} 题标为待复习。现在可以直接退出。</p><button class="go" id="extra">有余力，再练 5 题</button><small>错题优先，搭配本阶段没练过的考点。</small></section>`;$('#extra').onclick=boost;return}
  let id=batch.list[i],q=all[id],r=batch.seen[id]||={values:[]},k=q.k;let s=bar+`<section><div class="badge">${esc(sc[k[0]])} · ${q.kind==='单选'?'单选':q.recall?({名解:'名词解释',简答:'简答题',论述:'论述题'}[q.kind]||'主观题'):esc(q.kind)+'填空'}　${i+1}/${L}</div><div class="subtle">${esc(q.topic||pack.names[k])}</div>`;
- if(!ex&&idx<10&&i%5===0&&q.preview&&plan[idx].split(' ')[Math.floor(i/15)].length===2){let peek=q.preview;s+=`<details ${r.preview||r.show?'':'open'} id="tip"><summary>先读一遍，再点这里收起</summary><div id="preview">${esc(peek)}</div></details>`}
+ if(!ex&&idx<10&&q.preview&&(unit.v4?i%8===0&&(!unit.legacyLength||i>=unit.legacyLength):i%5===0&&plan[idx].split(' ')[Math.floor(i/15)].length===2)){let peek=q.preview;s+=`<details ${r.preview||r.show?'':'open'} id="tip"><summary>先读一遍，再点这里收起</summary><div id="preview">${esc(peek)}</div></details>`}
  s+=`<h2>${esc(q.q)}</h2>`;
- if(!q.o&&pack.version===3){main.innerHTML=s+recallCard(q,r)+`<small>${esc(q.ref||'必背资料')} · 知识自测，非原卷</small></section>`;wireRecall(r);return}
+ if(!q.o&&pack.version===3){main.innerHTML=s+shortCard(q,r)+`<small>${esc(q.ref||'必背资料')} · 知识自测，非原卷</small></section>`;wireShort(r);return}
  if(q.o){let o=opts(q);s+=o.map(({t,i},j)=>`<button class="answer ${r.show?(i===0?'yes':r.pick===i?'no':''):''}" data-pick="${i}" ${r.show?'disabled':''}><b>${'ABCD'[j]}</b>${esc(t)}</button>`).join('');
  if(r.show){s+=`<aside><b>${r.pick===0?'答对了':'正确答案'} · ${esc(q.o[0])}</b><p>${esc(q.a)}</p></aside>`}
  }else{let b=0;s+=`<small>只填关键词，也可以口述或直接看答案。</small><p>`+esc(q.a).replace(/【(.*?)】/g,()=>{let n=b++;return `<input class="blank" aria-label="第${b}空" placeholder="第 ${b} 空" data-n="${n}" maxlength="60" ${r.show?'disabled':''} value="${esc(r.values[n]||'')}">`})+`</p>`;
@@ -64,7 +121,7 @@ function render(){if(!pack)return;menu=false;window.scrollTo(0,0);$('#stamp').te
  if($('#tip'))$('#tip').ontoggle=()=>{if($('#tip')){r.preview=!$('#tip').open;save()}};
  main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{r.pick=+b.dataset.pick;r.show=true;save();render()});main.querySelectorAll('[data-n]').forEach(b=>b.oninput=()=>{r.values[+b.dataset.n]=b.value;save()});
  if($('#reveal'))$('#reveal').onclick=()=>{r.show=true;save();render()};if($('#again'))$('#again').onclick=()=>step(true);if($('#got'))$('#got').onclick=()=>step(false);if(r.show)$('#again').scrollIntoView({block:'nearest'})}
-$('#back').onclick=()=>{if(menu){if(pack)render();else{menu=false;importText();$('#back').textContent='进度备份'}return}menu=true;$('#back').textContent='回到练习';main.innerHTML=`<section><h2>题库更新与备份</h2><small>阅读器 V3 · 支持主观题要点背诵</small><p>当前版本：${pack?.version===3?'V3 · 570题 · 要点背诵':pack?.version===2?'V2 · 570题':pack?'V1 · 285题':'尚未导入'}</p><label for="load">更新题库，保留进度</label><p>升级前建议先保存备份。选择 V3 题库，保留原题位、错题和草稿。已安装新版时，恢复旧备份只恢复进度。</p>备份含个人练习包与进度，请自行保存。${pack?'<button class="go" id="dl">保存备份</button>':''}<label for="restore">从备份恢复</label></section>`;if($('#dl'))$('#dl').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({pack,state})],{type:'application/json'}));a.download='复习进度-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}};
+$('#back').onclick=()=>{if(menu){if(pack)render();else{menu=false;importText();$('#back').textContent='进度备份'}return}menu=true;$('#back').textContent='回到练习';main.innerHTML=`<section><h2>题库更新与备份</h2><small>阅读器 V4 · V3 题库每天 64 题，旧版题库每天 30 题</small><p>当前版本：${pack?.version===3?'V3 · 570题 · 要点背诵':pack?.version===2?'V2 · 570题':pack?'V1 · 285题':'尚未导入'}</p><label for="load">更新题库，保留进度</label><p>升级前建议先保存备份。选择 V3 题库，保留原题位、错题和草稿。已安装新版时，恢复旧备份只恢复进度。</p>备份含个人练习包与进度，请自行保存。${pack?'<button class="go" id="dl">保存备份</button>':''}<label for="restore">从备份恢复</label></section>`;if($('#dl'))$('#dl').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({pack,state})],{type:'application/json'}));a.download='复习进度-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}};
 $('#restore').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!v.state?.days||!v.state?.history||v.pack?.format!=='daily-pack-1')throw Error('请选择进度备份。');if(!confirm('用该文件替换本机进度？'))return;hydrate(v.pack,v.state)}catch(er){notice(er.message)}finally{e.target.value=''}};
 function check(){if(!pack)return;let stored=JSON.parse(localStorage.getItem(pre+'pack')||'null');if(stored&&revision(stored)>revision(pack)){hydrate(stored);return;}let t=JSON.parse(localStorage.getItem(pre+'state')||'null');if(t?.days&&JSON.stringify(t)!==JSON.stringify(state)){state=t;startDay()}else if(day!==now())startDay()}
 window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
